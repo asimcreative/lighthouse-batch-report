@@ -62,6 +62,28 @@ test('csvCell quotes and defuses formulas', () => {
   assert.equal(csvCell(null), '');
 });
 
+test('csvCell defuses every formula trigger (= + - @ tab CR) but keeps numbers', () => {
+  const quote = (s) => (/[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+  for (const ch of ['=', '+', '-', '@', '\t', '\r']) {
+    const value = `${ch}HYPERLINK("http://evil.example")`;
+    assert.equal(csvCell(value), quote(`'${value}`), JSON.stringify(ch));
+  }
+  assert.equal(csvCell('-1+1'), "'-1+1");
+  assert.equal(csvCell('+5'), "'+5");
+  assert.equal(csvCell(-0.25), '-0.25');
+  assert.equal(csvCell('-12'), '-12');
+  assert.equal(csvCell('Performance 68 < 90'), 'Performance 68 < 90');
+});
+
+test('csv rows defuse formulas in page URLs and error text', () => {
+  const evil = '=HYPERLINK("http://evil.example")';
+  const pages = samplePages().map((p, i) => (i === 0 ? { ...p, url: evil, finalUrl: `@${evil}`, error: `-${evil}` } : p));
+  const csv = renderCsv(buildReport({ pages, budget: null, version: '1.0.1', startedAt: '2026-12-16T09:00:00.000Z' }));
+  const row = csv.split('\r\n')[1];
+  assert.ok(row.startsWith(`"'=HYPERLINK(""http://evil.example"")","'@=HYPERLINK(`), row);
+  assert.ok(row.endsWith(`"'-=HYPERLINK(""http://evil.example"")"`), row);
+});
+
 test('json round-trips the full report', () => {
   const parsed = JSON.parse(renderJson(report));
   assert.equal(parsed.tool.name, 'lighthouse-batch-report');
