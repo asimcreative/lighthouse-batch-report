@@ -1,0 +1,13 @@
+node_modules/
+npm-debug.log*
+
+# Reports you create while using the tool
+lighthouse-reports/
+reports/
+urls.txt
+budget.json
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
