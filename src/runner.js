@@ -118,4 +118,11 @@ async function killQuietly(chrome) {
   } catch {
     // already gone
   }
+  // Helper processes Chrome leaves behind (crash handler) can keep the
+  // stdio pipes open, which would stop Node from exiting. Let go of them.
+  const proc = chrome?.process;
+  if (proc) {
+    for (const stream of [proc.stdin, proc.stdout, proc.stderr]) stream?.destroy?.();
+    proc.unref?.();
+  }
 }
