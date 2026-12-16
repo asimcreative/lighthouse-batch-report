@@ -1,0 +1,48 @@
+{
+  "lighthouseVersion": "13.8.0",
+  "requestedUrl": "https://example.com/blog",
+  "mainDocumentUrl": "https://example.com/blog",
+  "finalDisplayedUrl": "https://example.com/blog",
+  "finalUrl": "https://example.com/blog",
+  "fetchTime": "2026-12-16T09:06:00.000Z",
+  "gatherMode": "navigation",
+  "runWarnings": [],
+  "configSettings": {
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    }
+  },
+  "categories": {
+    "performance": {
+      "id": "performance",
+      "title": "performance",
+      "score": null
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "title": "accessibility",
+      "score": null
+    },
+    "best-practices": {
+      "id": "best-practices",
+      "title": "best-practices",
+      "score": null
+    },
+    "seo": {
+      "id": "seo",
+      "title": "seo",
+      "score": null
+    }
+  },
+  "audits": {},
+  "runtimeError": {
+    "code": "NO_FCP",
+    "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+  }
+}

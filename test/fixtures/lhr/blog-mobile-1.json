@@ -1,0 +1,160 @@
+{
+  "lighthouseVersion": "13.8.0",
+  "requestedUrl": "https://example.com/blog",
+  "mainDocumentUrl": "https://example.com/blog/",
+  "finalDisplayedUrl": "https://example.com/blog/",
+  "finalUrl": "https://example.com/blog/",
+  "fetchTime": "2026-12-16T09:05:00.000Z",
+  "gatherMode": "navigation",
+  "runWarnings": [
+    "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+  ],
+  "configSettings": {
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    }
+  },
+  "categories": {
+    "performance": {
+      "id": "performance",
+      "title": "Performance",
+      "score": 0.42
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "score": 1
+    },
+    "best-practices": {
+      "id": "best-practices",
+      "title": "Best Practices",
+      "score": 0.78
+    },
+    "seo": {
+      "id": "seo",
+      "title": "SEO",
+      "score": 1
+    }
+  },
+  "audits": {
+    "first-contentful-paint": {
+      "id": "first-contentful-paint",
+      "title": "First Contentful Paint",
+      "score": 0.9,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 3600,
+      "numericUnit": "millisecond",
+      "displayValue": "3.6 s"
+    },
+    "largest-contentful-paint": {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.8,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 7900,
+      "numericUnit": "millisecond",
+      "displayValue": "7.9 s"
+    },
+    "total-blocking-time": {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "score": 0.9,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 1250,
+      "numericUnit": "millisecond",
+      "displayValue": "1250 ms"
+    },
+    "cumulative-layout-shift": {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "score": 0.95,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 0.31,
+      "numericUnit": "unitless",
+      "displayValue": "0.31"
+    },
+    "speed-index": {
+      "id": "speed-index",
+      "title": "Speed Index",
+      "score": 0.9,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 6100,
+      "numericUnit": "millisecond",
+      "displayValue": "6.1 s"
+    },
+    "interactive": {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.9,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 11200,
+      "numericUnit": "millisecond",
+      "displayValue": "11.2 s"
+    },
+    "server-response-time": {
+      "id": "server-response-time",
+      "title": "Initial server response time",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 1450,
+      "numericUnit": "millisecond",
+      "displayValue": "Root document took 1450 ms"
+    },
+    "total-byte-weight": {
+      "id": "total-byte-weight",
+      "title": "Avoid enormous network payloads",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 5400000,
+      "numericUnit": "byte",
+      "displayValue": "Total size was 5273 KiB"
+    },
+    "diagnostics": {
+      "id": "diagnostics",
+      "title": "Diagnostics",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "debugdata",
+        "items": [
+          {
+            "numRequests": 141,
+            "numScripts": 9,
+            "totalByteWeight": 5400000
+          }
+        ]
+      }
+    },
+    "server-response-time-x": {
+      "id": "server-response-time-x",
+      "title": "Reduce initial server response time",
+      "score": 0,
+      "scoreDisplayMode": "metricSavings",
+      "displayValue": "Root document took 1,450 ms"
+    },
+    "errors-in-console": {
+      "id": "errors-in-console",
+      "title": "Browser errors were logged to the console",
+      "score": 0,
+      "scoreDisplayMode": "binary"
+    },
+    "document-title": {
+      "id": "document-title",
+      "title": "Document has a `<title>` element",
+      "score": 1,
+      "scoreDisplayMode": "binary"
+    },
+    "focus-traps": {
+      "id": "focus-traps",
+      "title": "User focus is not accidentally trapped in a region",
+      "score": null,
+      "scoreDisplayMode": "manual"
+    }
+  }
+}

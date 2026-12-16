@@ -1,0 +1,171 @@
+{
+  "lighthouseVersion": "13.8.0",
+  "requestedUrl": "https://example.com/",
+  "mainDocumentUrl": "https://example.com/",
+  "finalDisplayedUrl": "https://example.com/",
+  "finalUrl": "https://example.com/",
+  "fetchTime": "2026-12-16T09:00:00.000Z",
+  "gatherMode": "navigation",
+  "runWarnings": [],
+  "configSettings": {
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    }
+  },
+  "categories": {
+    "performance": {
+      "id": "performance",
+      "title": "Performance",
+      "score": 0.71
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "score": 0.88
+    },
+    "best-practices": {
+      "id": "best-practices",
+      "title": "Best Practices",
+      "score": 0.96
+    },
+    "seo": {
+      "id": "seo",
+      "title": "SEO",
+      "score": 0.92
+    }
+  },
+  "audits": {
+    "first-contentful-paint": {
+      "id": "first-contentful-paint",
+      "title": "First Contentful Paint",
+      "score": 0.9,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 2100,
+      "numericUnit": "millisecond",
+      "displayValue": "2.1 s"
+    },
+    "largest-contentful-paint": {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.8,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 4200,
+      "numericUnit": "millisecond",
+      "displayValue": "4.2 s"
+    },
+    "total-blocking-time": {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "score": 0.9,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 380,
+      "numericUnit": "millisecond",
+      "displayValue": "380 ms"
+    },
+    "cumulative-layout-shift": {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "score": 0.95,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 0.12,
+      "numericUnit": "unitless",
+      "displayValue": "0.12"
+    },
+    "speed-index": {
+      "id": "speed-index",
+      "title": "Speed Index",
+      "score": 0.9,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 3900,
+      "numericUnit": "millisecond",
+      "displayValue": "3.9 s"
+    },
+    "interactive": {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.9,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 6100,
+      "numericUnit": "millisecond",
+      "displayValue": "6.1 s"
+    },
+    "server-response-time": {
+      "id": "server-response-time",
+      "title": "Initial server response time",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 420,
+      "numericUnit": "millisecond",
+      "displayValue": "Root document took 420 ms"
+    },
+    "total-byte-weight": {
+      "id": "total-byte-weight",
+      "title": "Avoid enormous network payloads",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 2150000,
+      "numericUnit": "byte",
+      "displayValue": "Total size was 2100 KiB"
+    },
+    "diagnostics": {
+      "id": "diagnostics",
+      "title": "Diagnostics",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "debugdata",
+        "items": [
+          {
+            "numRequests": 64,
+            "numScripts": 9,
+            "totalByteWeight": 2150000
+          }
+        ]
+      }
+    },
+    "render-blocking-insight": {
+      "id": "render-blocking-insight",
+      "title": "Render blocking requests",
+      "score": 0,
+      "scoreDisplayMode": "metricSavings",
+      "displayValue": "Est savings of 600 ms"
+    },
+    "image-alt": {
+      "id": "image-alt",
+      "title": "Image elements do not have `[alt]` attributes",
+      "score": 0,
+      "scoreDisplayMode": "binary"
+    },
+    "uses-long-cache-ttl": {
+      "id": "uses-long-cache-ttl",
+      "title": "Use efficient cache lifetimes",
+      "score": 0.5,
+      "scoreDisplayMode": "metricSavings",
+      "displayValue": "12 resources found"
+    },
+    "color-contrast": {
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+      "score": 0,
+      "scoreDisplayMode": "binary"
+    },
+    "document-title": {
+      "id": "document-title",
+      "title": "Document has a `<title>` element",
+      "score": 1,
+      "scoreDisplayMode": "binary"
+    },
+    "focus-traps": {
+      "id": "focus-traps",
+      "title": "User focus is not accidentally trapped in a region",
+      "score": null,
+      "scoreDisplayMode": "manual"
+    }
+  }
+}
