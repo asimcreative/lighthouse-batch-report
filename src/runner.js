@@ -62,10 +62,12 @@ export async function runAudits(targets, options, hooks = {}) {
           const started = Date.now();
           let summary;
           let html = null;
+          let lhr = null;
           try {
             const result = await lighthouse(target.url, flags, config);
             if (!result?.lhr) throw new Error('Lighthouse returned no result');
-            summary = summarizeLhr(result.lhr);
+            lhr = result.lhr;
+            summary = summarizeLhr(lhr);
             if (options.saveReports && Array.isArray(result.report)) html = result.report[1];
           } catch (err) {
             summary = failedRun(target.url, preset, err);
@@ -77,7 +79,7 @@ export async function runAudits(targets, options, hooks = {}) {
           summaries.push(summary);
           htmlByRun.push(html);
           done += 1;
-          hooks.onRun?.({ target, preset, run, runs: options.runs, done, total, summary, ms: Date.now() - started });
+          hooks.onRun?.({ target, preset, run, runs: options.runs, done, total, summary, lhr, ms: Date.now() - started });
         }
         const page = aggregateRuns(summaries);
         page.url = target.url;
