@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Security
+
+- CSV report: new tests check that every formula trigger (`=`, `+`, `-`, `@`,
+  tab, carriage return) is defused with a leading `'`, in the cell helper and
+  in real rows (page URL, final URL, error text), while plain numbers such
+  as `-12` stay numbers. The guard itself was already in place; the README
+  now says exactly what it does.
+
+### Changed
+
+- README: the static "tests" badge is removed; `npm test` is documented
+  under Development.
+
 ## 1.0.0 - 2026-12-16
 
 First public release.

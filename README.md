@@ -5,7 +5,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 22.19+](https://img.shields.io/badge/node-%3E%3D22.19-339933?logo=node.js&logoColor=white)
 ![Lighthouse 13](https://img.shields.io/badge/Lighthouse-13-F44B21?logo=lighthouse&logoColor=white)
-![Tests: node:test](https://img.shields.io/badge/tests-node%3Atest-brightgreen)
 
 ```text
 $ lighthouse-batch --file urls.txt --preset both --runs 3 --budget budget.json
@@ -185,7 +184,7 @@ Reports go to `./lighthouse-reports` (change with `-o`) named
 | File | What is in it |
 | --- | --- |
 | `<name>.html` | One page, no scripts or external files: average score gauges per form factor, a summary table with coloured score badges and Core Web Vitals, and a card per page with every median metric, the score range across runs, budget failures, the top failing audits and Lighthouse warnings. Light and dark mode. Opens offline and as an email attachment. |
-| `<name>.csv` | One row per URL and form factor: scores, every metric (ms, bytes), requests, runs, budget result and failures, errors. Cells are escaped so spreadsheet apps never run them as formulas. |
+| `<name>.csv` | One row per URL and form factor: scores, every metric (ms, bytes), requests, runs, budget result and failures, errors. Cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return get a leading `'` (plain numbers excepted), so spreadsheet apps show them as text instead of running them as formulas. |
 | `<name>.json` | Everything above in a stable shape: settings, averages, totals and per-page data. |
 | `<name>-pages/*.html` | With `--save-reports`: the standard Lighthouse HTML report of each page's median run, linked from the summary report. |
 | `<name>-runs/*.json` | With `--save-runs`: every raw Lighthouse result, for `--from` later or other tools. |
