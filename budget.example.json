@@ -1,0 +1,23 @@
+{
+  "scores": {
+    "performance": 90,
+    "accessibility": 95,
+    "best-practices": 90,
+    "seo": 95
+  },
+  "metrics": {
+    "lcp": 2500,
+    "cls": 0.1,
+    "tbt": 200
+  },
+  "mobile": {
+    "scores": { "performance": 75 },
+    "metrics": { "lcp": 4000, "tbt": 600 }
+  },
+  "pages": [
+    {
+      "match": "/blog/**",
+      "scores": { "performance": 70 }
+    }
+  ]
+}

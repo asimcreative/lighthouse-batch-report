@@ -1,0 +1,9 @@
+# URL list for lighthouse-batch --file
+#
+# One URL per line, an optional label after it. Lines starting with # are
+# comments. URLs without a scheme get https:// added.
+
+https://example.com                  home
+https://example.com/pricing          pricing
+https://example.com/blog/            blog
+https://example.com/contact          contact
