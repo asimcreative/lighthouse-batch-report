@@ -1,33 +1,45 @@
-# lighthouse-batch-report
+# lighthouse-batch-report: run Lighthouse on many URLs and get one Core Web Vitals report
 
-**Run Google Lighthouse on a whole list of URLs from the command line, on mobile and desktop, take the median of several runs, and get one summary table plus CSV, JSON and HTML reports with colour-coded scores. Add a performance budget and the exit code tells your CI or cron job when a page gets too slow.**
+lighthouse-batch-report is a free, open-source Node.js command-line tool for web developers, SEO and agency teams that runs Google Lighthouse on a whole list of URLs, on mobile and desktop, takes the median of several runs, and writes one summary table plus CSV, JSON and HTML reports with colour-coded scores. Add a performance budget and the exit code tells your CI or cron job when a page gets too slow. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+```bash
+git clone https://github.com/asimcreative/lighthouse-batch-report.git && cd lighthouse-batch-report && npm install
+```
 
 [![CI](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 22.19+](https://img.shields.io/badge/node-%3E%3D22.19-339933?logo=node.js&logoColor=white)
 ![Lighthouse 13](https://img.shields.io/badge/Lighthouse-13-F44B21?logo=lighthouse&logoColor=white)
 
+## Sample output
+
+A real run against two public demo pages, on mobile and desktop, median of 2 runs each:
+
 ```text
-$ lighthouse-batch --file urls.txt --preset both --runs 3 --budget budget.json
-Auditing 3 URLs on mobile and desktop, 3 runs each (18 Lighthouse runs)
-[ 1/18] https://example.com/ mobile run 1/3: performance 71 (average) in 14.2s
-...
-Saved lighthouse-reports/lighthouse-2026-12-16-0930.html
-Saved lighthouse-reports/lighthouse-2026-12-16-0930.csv
-Saved lighthouse-reports/lighthouse-2026-12-16-0930.json
+$ lighthouse-batch https://asimcreative.github.io/tiny-toast/ https://asimcreative.github.io/unit-converter/ --preset both --runs 2 -o reports
+Auditing 2 URLs on mobile and desktop, 2 runs each (8 Lighthouse runs)
+[1/8] https://asimcreative.github.io/tiny-toast/ mobile run 1/2: performance 94 (good) in 18.1s
+[2/8] https://asimcreative.github.io/tiny-toast/ mobile run 2/2: performance 95 (good) in 14.3s
+[3/8] https://asimcreative.github.io/tiny-toast/ desktop run 1/2: performance 100 (good) in 16.7s
+[4/8] https://asimcreative.github.io/tiny-toast/ desktop run 2/2: performance 100 (good) in 12.3s
+[5/8] https://asimcreative.github.io/unit-converter/ mobile run 1/2: performance 98 (good) in 12.2s
+[6/8] https://asimcreative.github.io/unit-converter/ mobile run 2/2: performance 94 (good) in 11.2s
+[7/8] https://asimcreative.github.io/unit-converter/ desktop run 1/2: performance 100 (good) in 11.9s
+[8/8] https://asimcreative.github.io/unit-converter/ desktop run 2/2: performance 100 (good) in 12.5s
+Saved reports/lighthouse-2026-12-17-1201.html
+Saved reports/lighthouse-2026-12-17-1201.csv
+Saved reports/lighthouse-2026-12-17-1201.json
 
-URL                DEVICE   PERF  A11Y   BP  SEO    LCP     TBT   CLS     FCP  RUNS  BUDGET
-example.com        mobile     68    88   96   92  4.5 s  450 ms  0.12   2.2 s     3  FAIL (2)
-example.com        desktop    96    88  100   92  1.0 s   30 ms  0.02  550 ms     3  pass
-example.com/blog   mobile     42   100   78  100  7.9 s   1.3 s  0.31   3.6 s   2/3  FAIL (3)
-example.com/blog   desktop    81   100   78  100  2.1 s  160 ms  0.29   0.9 s     3  FAIL (1)
+URL                                    DEVICE   PERF  A11Y   BP  SEO     LCP     TBT    CLS     FCP  RUNS
+asimcreative.github.io/tiny-toast      mobile     95   100  100  100   1.0 s  269 ms      0   1.0 s     2
+asimcreative.github.io/tiny-toast      desktop   100   100  100  100  437 ms    1 ms      0  437 ms     2
+asimcreative.github.io/unit-converter  mobile     96   100  100  100   1.0 s  235 ms      0   1.0 s     2
+asimcreative.github.io/unit-converter  desktop   100   100  100  100  423 ms    0 ms  0.015  423 ms     2
 
-Budget failures:
-  example.com (mobile): accessibility 88 < 95, CLS 0.12 > 0.1
-  ...
-
-Average mobile: PERF 55  A11Y 94  BP 87  SEO 96
-Average desktop: PERF 89  A11Y 94  BP 89  SEO 96
+Average mobile: PERF 96  A11Y 100  BP 100  SEO 100
+Average desktop: PERF 100  A11Y 100  BP 100  SEO 100
 ```
+
+With `--budget budget.json` the table gets a `BUDGET` column with pass or fail per page, failures are listed under it, and the exit code is `1` when a page is over budget (see [Budgets](#budgets)).
 
 ## Why
 
@@ -228,17 +240,33 @@ Already have Lighthouse JSON? `summarizeLhr(lhr)` turns one result into scores, 
 
 ## FAQ
 
-**Why are my scores lower than PageSpeed Insights?** PageSpeed Insights runs on fast Google servers. Lighthouse's simulated throttling depends on your machine's CPU speed too. Compare results from the same machine over time, not with other tools.
+### Is lighthouse-batch-report free?
 
-**Why does one page take so long?** Each run loads the page in a fresh Lighthouse session with throttling, about 10-30 seconds per run. 20 URLs on both presets with 3 runs is 120 runs, so plan on half an hour or more. Use `-n 1` or `-c perf` while trying things out.
+Yes. It is open source under the MIT licence and runs Google's own Lighthouse 13 locally, so there is no API key, account or usage limit.
 
-**Can it run pages in parallel?** No, on purpose: parallel Lighthouse runs on one machine compete for CPU and make the performance numbers meaningless. Split large lists across machines if you need it faster.
+### Why are my scores lower than PageSpeed Insights?
 
-**A page shows `NO_FCP` or `PROTOCOL_TIMEOUT`.** The page did not paint, or Chrome stopped responding. The run is counted as failed and the next run uses a fresh Chrome. If every run fails, try `--timeout 90s`, check the URL in a normal browser, and check for a firewall or bot protection that blocks headless Chrome.
+PageSpeed Insights runs on fast Google servers. Lighthouse's simulated throttling depends on your machine's CPU speed too. Compare results from the same machine over time, not with other tools.
 
-**Can I audit pages behind a login?** Not directly. Audit a staging copy without login, or use the library together with Lighthouse user flows.
+### Why does one page take so long?
 
-**Does it send my URLs anywhere?** No. Lighthouse runs locally in your Chrome. Nothing is uploaded.
+Each run loads the page in a fresh Lighthouse session with throttling, about 10-30 seconds per run. 20 URLs on both presets with 3 runs is 120 runs, so plan on half an hour or more. Use `-n 1` or `-c perf` while trying things out.
+
+### Can it run pages in parallel?
+
+No, on purpose: parallel Lighthouse runs on one machine compete for CPU and make the performance numbers meaningless. Split large lists across machines if you need it faster.
+
+### What does `NO_FCP` or `PROTOCOL_TIMEOUT` mean?
+
+The page did not paint, or Chrome stopped responding. The run is counted as failed and the next run uses a fresh Chrome. If every run fails, try `--timeout 90s`, check the URL in a normal browser, and check for a firewall or bot protection that blocks headless Chrome.
+
+### Can I audit pages behind a login?
+
+Not directly. Audit a staging copy without login, or use the library together with Lighthouse user flows.
+
+### Does it send my URLs anywhere?
+
+No. Lighthouse runs locally in your Chrome. Nothing is uploaded.
 
 ## Development
 
