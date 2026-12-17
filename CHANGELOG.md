@@ -6,16 +6,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Security
 
-- CSV report: new tests check that every formula trigger (`=`, `+`, `-`, `@`,
-  tab, carriage return) is defused with a leading `'`, in the cell helper and
-  in real rows (page URL, final URL, error text), while plain numbers such
-  as `-12` stay numbers. The guard itself was already in place; the README
-  now says exactly what it does.
+- CSV report: new tests check that every formula trigger (`=`, `+`, `-`, `@`, tab, carriage return) is defused with a leading `'`, in the cell helper and in real rows (page URL, final URL, error text), while plain numbers such as `-12` stay numbers. The guard itself was already in place; the README now says exactly what it does.
 
 ### Changed
 
-- README: the static "tests" badge is removed; `npm test` is documented
-  under Development.
+- README: the static "tests" badge is removed; `npm test` is documented under Development.
 
 ## 1.0.0 - 2026-12-16
 

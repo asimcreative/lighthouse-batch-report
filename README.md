@@ -2,8 +2,7 @@
 
 **Run Google Lighthouse on a whole list of URLs from the command line, on mobile and desktop, take the median of several runs, and get one summary table plus CSV, JSON and HTML reports with colour-coded scores. Add a performance budget and the exit code tells your CI or cron job when a page gets too slow.**
 
-[![CI](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 22.19+](https://img.shields.io/badge/node-%3E%3D22.19-339933?logo=node.js&logoColor=white)
 ![Lighthouse 13](https://img.shields.io/badge/Lighthouse-13-F44B21?logo=lighthouse&logoColor=white)
 
@@ -32,37 +31,20 @@ Average desktop: PERF 89  A11Y 94  BP 89  SEO 96
 
 ## Why
 
-PageSpeed Insights checks one URL at a time, and a single Lighthouse run is
-noisy: the same page can score 64 on one run and 71 on the next. When you look
-after many sites, or many pages of one site, you want every page audited the
-same way, the median of a few runs, one report you can send to a client, and a
-clear pass or fail when something gets slower. That is what this tool does.
+PageSpeed Insights checks one URL at a time, and a single Lighthouse run is noisy: the same page can score 64 on one run and 71 on the next. When you look after many sites, or many pages of one site, you want every page audited the same way, the median of a few runs, one report you can send to a client, and a clear pass or fail when something gets slower. That is what this tool does.
 
 ## Features
 
 - **Many URLs** from the command line or a list file (`#` comments, labels, CSV).
-- **Mobile, desktop or both**, using Lighthouse's own mobile and desktop
-  configurations (the same emulation and throttling as PageSpeed Insights lab data).
-- **Median of N runs** (`--runs 3` by default). Scores and metrics are the
-  median of every successful run; issues come from the median run, picked the
-  way Lighthouse itself does (closest to the median FCP and TTI). The score
-  range across runs is shown, so you can see how noisy a page is.
-- **Core Web Vitals and more**: LCP, TBT, CLS, FCP, Speed Index, TTI, server
-  response time (TTFB), page weight and request count.
-- **Summary table** in the terminal with Lighthouse colours (green 90-100,
-  orange 50-89, red 0-49), per-form-factor averages, and budget failures.
-- **Reports**: a self-contained **HTML** report (score gauges, colour bands,
-  top failing audits per page, light and dark mode, prints nicely), **CSV** for
-  Excel or Google Sheets, and **JSON** for dashboards.
-- **Performance budgets** with minimum scores and maximum metrics, different
-  limits for mobile and desktop, and per-page overrides with URL patterns.
-  Exit code `1` when a page is over budget, so CI jobs fail.
-- **Failed runs do not sink the batch**: a crashed or timed out run is
-  counted and left out of the median, and the next run starts a fresh Chrome.
-- **Full Lighthouse reports** for each median run with `--save-reports`, and
-  raw run JSON with `--save-runs`.
-- **Rebuild reports from saved results** with `--from`: JSON from this tool,
-  the `lighthouse` CLI, Lighthouse CI or the PageSpeed Insights API.
+- **Mobile, desktop or both**, using Lighthouse's own mobile and desktop configurations (the same emulation and throttling as PageSpeed Insights lab data).
+- **Median of N runs** (`--runs 3` by default). Scores and metrics are the median of every successful run; issues come from the median run, picked the way Lighthouse itself does (closest to the median FCP and TTI). The score range across runs is shown, so you can see how noisy a page is.
+- **Core Web Vitals and more**: LCP, TBT, CLS, FCP, Speed Index, TTI, server response time (TTFB), page weight and request count.
+- **Summary table** in the terminal with Lighthouse colours (green 90-100, orange 50-89, red 0-49), per-form-factor averages, and budget failures.
+- **Reports**: a self-contained **HTML** report (score gauges, colour bands, top failing audits per page, light and dark mode, prints nicely), **CSV** for Excel or Google Sheets, and **JSON** for dashboards.
+- **Performance budgets** with minimum scores and maximum metrics, different limits for mobile and desktop, and per-page overrides with URL patterns. Exit code `1` when a page is over budget, so CI jobs fail.
+- **Failed runs do not sink the batch**: a crashed or timed out run is counted and left out of the median, and the next run starts a fresh Chrome.
+- **Full Lighthouse reports** for each median run with `--save-reports`, and raw run JSON with `--save-runs`.
+- **Rebuild reports from saved results** with `--from`: JSON from this tool, the `lighthouse` CLI, Lighthouse CI or the PageSpeed Insights API.
 - Usable as a **Node.js library**.
 
 ---
@@ -85,8 +67,7 @@ clear pass or fail when something gets slower. That is what this tool does.
 
 ## Install
 
-Needs Node.js 22.19 or newer (the Lighthouse 13 requirement) and Google Chrome
-or Chromium.
+Needs Node.js 22.19 or newer (the Lighthouse 13 requirement) and Google Chrome or Chromium.
 
 ```bash
 git clone https://github.com/asimcreative/lighthouse-batch-report.git
@@ -95,9 +76,7 @@ npm install
 npm link        # optional: makes "lighthouse-batch" available everywhere
 ```
 
-Chrome is found automatically. On a server without Chrome, install Chromium
-and point to it with `--chrome-path /usr/bin/chromium` or the `CHROME_PATH`
-environment variable.
+Chrome is found automatically. On a server without Chrome, install Chromium and point to it with `--chrome-path /usr/bin/chromium` or the `CHROME_PATH` environment variable.
 
 ## Usage
 
@@ -125,8 +104,7 @@ lighthouse-batch --file urls.txt --save-runs --name monday
 lighthouse-batch --from lighthouse-reports/monday-runs --budget budget.json
 ```
 
-Runs happen one at a time on purpose. Lighthouse measures CPU and network
-timing, and parallel runs on one machine make every score worse and noisier.
+Runs happen one at a time on purpose. Lighthouse measures CPU and network timing, and parallel runs on one machine make every score worse and noisier.
 
 ## URL list file
 
@@ -138,9 +116,7 @@ https://example.com/blog/            blog
 example.org
 ```
 
-One URL per line, an optional label after it, `#` for comments. `https://`
-is added when the scheme is missing (`http://` for `localhost`). Every bad
-line is reported before Lighthouse starts. See [`urls.example.txt`](urls.example.txt).
+One URL per line, an optional label after it, `#` for comments. `https://` is added when the scheme is missing (`http://` for `localhost`). Every bad line is reported before Lighthouse starts. See [`urls.example.txt`](urls.example.txt).
 
 ## Budgets
 
@@ -162,25 +138,18 @@ line is reported before Lighthouse starts. See [`urls.example.txt`](urls.example
 }
 ```
 
-- `scores` are minimums from 0 to 100: `performance`, `accessibility`,
-  `best-practices`, `seo`, `agentic-browsing`.
-- `metrics` are maximums: `fcp`, `lcp`, `tbt`, `si`, `tti`, `ttfb` in
-  milliseconds, `cls` unitless, `bytes` for total page weight.
-- Limits are layered: base, then `mobile` or `desktop`, then every matching
-  `pages` entry in order. Set a limit to `null` to remove it for those pages.
-- `pages[].match`: a pattern starting with `/` matches the path (and query),
-  anything else matches the full URL. `*` matches within one path segment,
-  `**` matches anything. A page entry can also have `"formFactor": "mobile"`.
+- `scores` are minimums from 0 to 100: `performance`, `accessibility`, `best-practices`, `seo`, `agentic-browsing`.
+- `metrics` are maximums: `fcp`, `lcp`, `tbt`, `si`, `tti`, `ttfb` in milliseconds, `cls` unitless, `bytes` for total page weight.
+- Limits are layered: base, then `mobile` or `desktop`, then every matching `pages` entry in order. Set a limit to `null` to remove it for those pages.
+- `pages[].match`: a pattern starting with `/` matches the path (and query), anything else matches the full URL. `*` matches within one path segment, `**` matches anything. A page entry can also have `"formFactor": "mobile"`.
 - `--min-score` and `--max-metric` flags are merged over the file.
 - Categories you did not audit (`-c perf`) are not checked.
 
-The tool reads and validates the budget before any audit starts, so a typo
-fails in a second, not after twenty minutes. See [`budget.example.json`](budget.example.json).
+The tool reads and validates the budget before any audit starts, so a typo fails in a second, not after twenty minutes. See [`budget.example.json`](budget.example.json).
 
 ## Reports
 
-Reports go to `./lighthouse-reports` (change with `-o`) named
-`lighthouse-YYYY-MM-DD-HHMM` (change with `--name`):
+Reports go to `./lighthouse-reports` (change with `-o`) named `lighthouse-YYYY-MM-DD-HHMM` (change with `--name`):
 
 | File | What is in it |
 | --- | --- |
@@ -190,12 +159,9 @@ Reports go to `./lighthouse-reports` (change with `-o`) named
 | `<name>-pages/*.html` | With `--save-reports`: the standard Lighthouse HTML report of each page's median run, linked from the summary report. |
 | `<name>-runs/*.json` | With `--save-runs`: every raw Lighthouse result, for `--from` later or other tools. |
 
-Use `--format html,csv` to pick formats, or `--format none` to write nothing
-and only print the table (or `--json` to print the JSON report).
+Use `--format html,csv` to pick formats, or `--format none` to write nothing and only print the table (or `--json` to print the JSON report).
 
-Colours follow Lighthouse: scores 90-100 green, 50-89 orange, 0-49 red.
-Metric colours use the Core Web Vitals and Lighthouse mobile thresholds (for
-example LCP up to 2.5 s good, over 4 s poor; CLS up to 0.1 good, over 0.25 poor).
+Colours follow Lighthouse: scores 90-100 green, 50-89 orange, 0-49 red. Metric colours use the Core Web Vitals and Lighthouse mobile thresholds (for example LCP up to 2.5 s good, over 4 s poor; CLS up to 0.1 good, over 0.25 poor).
 
 ## Options
 
@@ -222,9 +188,7 @@ example LCP up to 2.5 s good, over 4 s poor; CLS up to 0.1 good, over 0.25 poor)
 | `-q, --quiet` | off | Only print the final table |
 | `--no-color` | | No colours (`NO_COLOR` works too) |
 
-Exit codes: `0` every page audited and within budget, `1` at least one page
-over budget, `2` a page could not be audited at all (every run failed), or a
-usage, budget or Chrome error.
+Exit codes: `0` every page audited and within budget, `1` at least one page over budget, `2` a page could not be audited at all (every run failed), or a usage, budget or Chrome error.
 
 ## Running it in CI or cron
 
@@ -243,9 +207,7 @@ node bin/lighthouse-batch.js --file urls.txt --runs 3 --budget budget.json --for
 
 **Windows Task Scheduler**: run `node C:\tools\lighthouse-batch-report\bin\lighthouse-batch.js -f urls.txt -q`.
 
-Tips for stable numbers: run on a quiet machine, keep `--runs` at 3 or more,
-use the same machine for comparisons, and audit production URLs (or staging
-with production-like caching).
+Tips for stable numbers: run on a quiet machine, keep `--runs` at 3 or more, use the same machine for comparisons, and audit production URLs (or staging with production-like caching).
 
 ## Using it as a library
 
@@ -262,39 +224,21 @@ console.log(report.averages.mobile, exitCodeFor(report));
 await fs.promises.writeFile('report.html', renderHtml(report));
 ```
 
-Already have Lighthouse JSON? `summarizeLhr(lhr)` turns one result into
-scores, metrics and issues; `aggregateRuns([...])` takes the median of
-several; `loadSavedResults(['folder'])` does both for a folder of files.
+Already have Lighthouse JSON? `summarizeLhr(lhr)` turns one result into scores, metrics and issues; `aggregateRuns([...])` takes the median of several; `loadSavedResults(['folder'])` does both for a folder of files.
 
 ## FAQ
 
-**Why are my scores lower than PageSpeed Insights?**
-PageSpeed Insights runs on fast Google servers. Lighthouse's simulated
-throttling depends on your machine's CPU speed too. Compare results from the
-same machine over time, not with other tools.
+**Why are my scores lower than PageSpeed Insights?** PageSpeed Insights runs on fast Google servers. Lighthouse's simulated throttling depends on your machine's CPU speed too. Compare results from the same machine over time, not with other tools.
 
-**Why does one page take so long?**
-Each run loads the page in a fresh Lighthouse session with throttling, about
-10-30 seconds per run. 20 URLs on both presets with 3 runs is 120 runs, so plan
-on half an hour or more. Use `-n 1` or `-c perf` while trying things out.
+**Why does one page take so long?** Each run loads the page in a fresh Lighthouse session with throttling, about 10-30 seconds per run. 20 URLs on both presets with 3 runs is 120 runs, so plan on half an hour or more. Use `-n 1` or `-c perf` while trying things out.
 
-**Can it run pages in parallel?**
-No, on purpose: parallel Lighthouse runs on one machine compete for CPU and
-make the performance numbers meaningless. Split large lists across machines
-if you need it faster.
+**Can it run pages in parallel?** No, on purpose: parallel Lighthouse runs on one machine compete for CPU and make the performance numbers meaningless. Split large lists across machines if you need it faster.
 
-**A page shows `NO_FCP` or `PROTOCOL_TIMEOUT`.**
-The page did not paint, or Chrome stopped responding. The run is counted as
-failed and the next run uses a fresh Chrome. If every run fails, try
-`--timeout 90s`, check the URL in a normal browser, and check for a firewall
-or bot protection that blocks headless Chrome.
+**A page shows `NO_FCP` or `PROTOCOL_TIMEOUT`.** The page did not paint, or Chrome stopped responding. The run is counted as failed and the next run uses a fresh Chrome. If every run fails, try `--timeout 90s`, check the URL in a normal browser, and check for a firewall or bot protection that blocks headless Chrome.
 
-**Can I audit pages behind a login?**
-Not directly. Audit a staging copy without login, or use the library together
-with Lighthouse user flows.
+**Can I audit pages behind a login?** Not directly. Audit a staging copy without login, or use the library together with Lighthouse user flows.
 
-**Does it send my URLs anywhere?**
-No. Lighthouse runs locally in your Chrome. Nothing is uploaded.
+**Does it send my URLs anywhere?** No. Lighthouse runs locally in your Chrome. Nothing is uploaded.
 
 ## Development
 
@@ -304,12 +248,7 @@ npm test            # unit and CLI tests, no Chrome needed
 npm run test:e2e    # also runs the real Lighthouse on a local page (needs Chrome)
 ```
 
-The unit tests use small Lighthouse result fixtures in `test/fixtures/lhr/`
-(three mobile runs and two desktop runs of one page, a slow page with a
-warning, and a failed `NO_FCP` run) to check extraction, the median and
-median-run logic, budgets, the table, CSV, JSON and HTML output, the report
-writer and the CLI with `--from`. CI runs the unit tests on Node.js 22 and 24, and
-the end to end test against a real headless Chrome.
+The unit tests use small Lighthouse result fixtures in `test/fixtures/lhr/` (three mobile runs and two desktop runs of one page, a slow page with a warning, and a failed `NO_FCP` run) to check extraction, the median and median-run logic, budgets, the table, CSV, JSON and HTML output, the report writer and the CLI with `--from`. CI runs the unit tests on Node.js 22 and 24, and the end to end test against a real headless Chrome.
 
 ## License
 
