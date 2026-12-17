@@ -2,6 +2,7 @@
 
 **Run Google Lighthouse on a whole list of URLs from the command line, on mobile and desktop, take the median of several runs, and get one summary table plus CSV, JSON and HTML reports with colour-coded scores. Add a performance budget and the exit code tells your CI or cron job when a page gets too slow.**
 
+[![CI](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 22.19+](https://img.shields.io/badge/node-%3E%3D22.19-339933?logo=node.js&logoColor=white)
 ![Lighthouse 13](https://img.shields.io/badge/Lighthouse-13-F44B21?logo=lighthouse&logoColor=white)
@@ -307,7 +308,8 @@ The unit tests use small Lighthouse result fixtures in `test/fixtures/lhr/`
 (three mobile runs and two desktop runs of one page, a slow page with a
 warning, and a failed `NO_FCP` run) to check extraction, the median and
 median-run logic, budgets, the table, CSV, JSON and HTML output, the report
-writer and the CLI with `--from`.
+writer and the CLI with `--from`. CI runs the unit tests on Node.js 22 and 24, and
+the end to end test against a real headless Chrome.
 
 ## License
 
