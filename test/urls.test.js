@@ -52,6 +52,25 @@ test('parseUrlList accepts CSV with a header row', () => {
   );
 });
 
+test('parseUrlList keeps commas inside quoted CSV fields', () => {
+  const list = parseUrlList(
+    [
+      'url,name',
+      '"https://example.com/search?ids=1,2,3",search',
+      '"https://example.com/img/w_100,h_100/a.png", "Image, resized"',
+      'https://example.com/about,"About ""us"""',
+    ].join('\n')
+  );
+  assert.deepEqual(
+    list.map((e) => [e.url, e.name]),
+    [
+      ['https://example.com/search?ids=1,2,3', 'search'],
+      ['https://example.com/img/w_100,h_100/a.png', 'Image, resized'],
+      ['https://example.com/about', 'About "us"'],
+    ]
+  );
+});
+
 test('parseUrlList reports every bad line at once', () => {
   assert.throws(
     () => parseUrlList('example.com\nmailto:a@example.com\nftp://x.example\n'),
