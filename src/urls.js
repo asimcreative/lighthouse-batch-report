@@ -45,8 +45,7 @@ export function parseUrlList(text) {
   lines.forEach((rawLine, i) => {
     const line = rawLine.replace(/(^|\s)#.*$/, '').trim();
     if (!line) return;
-    let parts = line.includes(',') ? line.split(',') : line.split(/\s+/);
-    parts = parts.map((p) => p.trim().replace(/^"|"$/g, '')).filter(Boolean);
+    const parts = (line.includes(',') ? splitCsvLine(line) : line.split(/\s+/)).filter(Boolean);
     if (i === 0 && /^url$/i.test(parts[0])) return; // CSV header
     const [first, name] = parts;
     try {
@@ -63,6 +62,40 @@ export function parseUrlList(text) {
     throw e;
   }
   return out;
+}
+
+/**
+ * Split one CSV line into trimmed fields. A field in double quotes may
+ * contain commas (a URL such as "https://example.com/?ids=1,2") and "" for
+ * a literal quote, as spreadsheet apps write them.
+ */
+function splitCsvLine(line) {
+  const fields = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') {
+        field += '"';
+        i += 1;
+      } else if (ch === '"') {
+        quoted = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"' && field.trim() === '') {
+      field = '';
+      quoted = true;
+    } else if (ch === ',') {
+      fields.push(field.trim());
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  fields.push(field.trim());
+  return fields;
 }
 
 export async function readUrlList(file) {

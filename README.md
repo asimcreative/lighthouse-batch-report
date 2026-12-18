@@ -128,7 +128,7 @@ https://example.com/blog/            blog
 example.org
 ```
 
-One URL per line, an optional label after it, `#` for comments. `https://` is added when the scheme is missing (`http://` for `localhost`). Every bad line is reported before Lighthouse starts. See [`urls.example.txt`](urls.example.txt).
+One URL per line, an optional label after it, `#` for comments. `https://` is added when the scheme is missing (`http://` for `localhost`). Every bad line is reported before Lighthouse starts. CSV exports (`url,name`) work too; a URL or label that contains commas must be in double quotes, as spreadsheet apps write it. See [`urls.example.txt`](urls.example.txt).
 
 ## Budgets
 
