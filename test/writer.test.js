@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { writeReports, writeRun, urlSlug } from '../src/writer.js';
+import { writeReports, writeRun, uniqueSlugs, urlSlug } from '../src/writer.js';
 import { buildReport } from '../src/report/model.js';
 import { loadSavedResults } from '../src/load-results.js';
 import { samplePages, fixture } from './helpers.js';
@@ -48,6 +48,30 @@ test('saved runs can be read back with --from', async () => {
     assert.deepEqual(files, ['example.com-mobile-run1.json', 'example.com-mobile-run2.json', 'example.com-mobile-run3.json']);
     const { pages } = await loadSavedResults([path.join(dir, 'r-runs')]);
     assert.equal(pages[0].scores.performance, 68);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('uniqueSlugs never gives two URLs the same file name', () => {
+  assert.deepEqual(
+    uniqueSlugs(['https://example.com/a/b', 'https://example.com/a?b', 'http://www.example.com/a/b', 'https://example.com/a/b-2']),
+    ['example.com_a_b', 'example.com_a_b-2', 'example.com_a_b-3', 'example.com_a_b-2-2']
+  );
+  const long = `https://example.com/${'x'.repeat(120)}`;
+  assert.equal(new Set(uniqueSlugs([`${long}1`, `${long}2`])).size, 2);
+});
+
+test('saved runs of URLs with the same slug do not overwrite each other', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'lh-runs-'));
+  try {
+    const urls = ['https://example.com/a/b', 'https://example.com/a?b'];
+    const slugs = uniqueSlugs(urls);
+    for (const [i, url] of urls.entries()) {
+      await writeRun({ ...fixture('home-mobile-1'), requestedUrl: url }, { outDir: dir, name: 'r', url, slug: slugs[i], preset: 'mobile', run: 1 });
+    }
+    const { pages } = await loadSavedResults([path.join(dir, 'r-runs')]);
+    assert.deepEqual(pages.map((p) => p.url).sort(), [...urls].sort());
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

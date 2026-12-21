@@ -9,5 +9,5 @@ export { renderHtml } from './report/html.js';
 export { scoreBand, metricBand, formatMetric } from './report/bands.js';
 export { runAudits, ChromeMissingError } from './runner.js';
 export { loadSavedResults } from './load-results.js';
-export { writeReports, writeRun } from './writer.js';
+export { writeReports, writeRun, uniqueSlugs } from './writer.js';
 export { parseUrlList, readUrlList, normalizeUrl } from './urls.js';

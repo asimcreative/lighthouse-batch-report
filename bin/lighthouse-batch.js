@@ -8,7 +8,7 @@ import { loadSavedResults } from '../src/load-results.js';
 import { buildReport, exitCodeFor } from '../src/report/model.js';
 import { renderTable } from '../src/report/table.js';
 import { renderJson } from '../src/report/json.js';
-import { writeReports, writeRun } from '../src/writer.js';
+import { writeReports, writeRun, uniqueSlugs } from '../src/writer.js';
 import { scoreBand } from '../src/report/bands.js';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -58,6 +58,8 @@ async function main(argv) {
   } else {
     const listed = options.file ? await readUrlList(options.file) : [];
     const targets = collectTargets(options.urls, listed);
+    const slugs = uniqueSlugs(targets.map((t) => t.url));
+    const slugFor = new Map(targets.map((t, i) => [t, slugs[i]]));
     const total = targets.length * options.presets.length * options.runs;
     log(`Auditing ${targets.length} URL${targets.length === 1 ? '' : 's'} on ${options.presets.join(' and ')}, ${options.runs} run${options.runs === 1 ? '' : 's'} each (${total} Lighthouse runs)`);
     pages = await runAudits(targets, options, {
@@ -71,7 +73,7 @@ async function main(argv) {
           log(`${pos} ${what}: ${perf === undefined ? 'done' : `performance ${perf ?? '?'} (${scoreBand(perf)})`} in ${(ms / 1000).toFixed(1)}s`);
         }
         if (options.saveRuns && lhr) {
-          await writeRun(lhr, { outDir: options.outDir, name: options.name, url: target.url, preset, run });
+          await writeRun(lhr, { outDir: options.outDir, name: options.name, url: target.url, slug: slugFor.get(target), preset, run });
         }
       },
     });
