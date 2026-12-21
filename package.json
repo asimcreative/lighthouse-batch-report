@@ -1,6 +1,6 @@
 {
   "name": "lighthouse-batch-report",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Run Google Lighthouse on many URLs from the command line, mobile and desktop, take the median of several runs, and get a summary table plus CSV, JSON and HTML reports with performance budgets that fail CI.",
   "type": "module",
   "bin": {
