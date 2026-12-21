@@ -26,12 +26,21 @@ export function urlSlug(url) {
 }
 
 function uniqueNames(names) {
-  const seen = new Map();
-  return names.map((n) => {
-    const count = seen.get(n) ?? 0;
-    seen.set(n, count + 1);
-    return count ? `${n}-${count + 1}` : n;
+  const used = new Set();
+  return names.map((name) => {
+    let candidate = name;
+    for (let i = 2; used.has(candidate); i += 1) candidate = `${name}-${i}`;
+    used.add(candidate);
+    return candidate;
   });
+}
+
+/**
+ * One slug per URL, in order, with -2, -3... where different URLs would get
+ * the same one (/a/b and /a?b, http and https, or long URLs cut to 100 characters).
+ */
+export function uniqueSlugs(urls) {
+  return uniqueNames(urls.map(urlSlug));
 }
 
 /**
@@ -66,11 +75,14 @@ export async function writeReports(report, { outDir, name, formats }) {
   return { written, report: clean };
 }
 
-/** Save one raw Lighthouse result (for --save-runs). */
-export async function writeRun(lhr, { outDir, name, url, preset, run }) {
+/**
+ * Save one raw Lighthouse result (for --save-runs). Pass a `slug` from
+ * uniqueSlugs() when saving several URLs, so none overwrites another.
+ */
+export async function writeRun(lhr, { outDir, name, url, preset, run, slug = urlSlug(url) }) {
   const folder = path.join(outDir, `${name}-runs`);
   await mkdir(folder, { recursive: true });
-  const file = path.join(folder, `${urlSlug(url)}-${preset}-run${run}.json`);
+  const file = path.join(folder, `${slug}-${preset}-run${run}.json`);
   await writeFile(file, JSON.stringify(lhr));
   return file;
 }
