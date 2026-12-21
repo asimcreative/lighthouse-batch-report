@@ -45,7 +45,7 @@ export function parseUrlList(text) {
   lines.forEach((rawLine, i) => {
     const line = rawLine.replace(/(^|\s)#.*$/, '').trim();
     if (!line) return;
-    const parts = (line.includes(',') ? splitCsvLine(line) : line.split(/\s+/)).filter(Boolean);
+    const parts = (line.includes(',') ? splitCsvLine(line) : /^(\S+)\s*(.*)$/.exec(line).slice(1)).filter(Boolean);
     if (i === 0 && /^url$/i.test(parts[0])) return; // CSV header
     const [first, name] = parts;
     try {

@@ -36,6 +36,14 @@ test('parseUrlList reads names, comments and blank lines', () => {
   ]);
 });
 
+test('parseUrlList keeps a label of several words', () => {
+  const list = parseUrlList('https://example.com/pricing   Pricing page\nexample.com/docs\tDocs home # comment');
+  assert.deepEqual(
+    list.map((e) => e.name),
+    ['Pricing page', 'Docs home']
+  );
+});
+
 test('parseUrlList keeps # fragments that are part of a URL', () => {
   const [entry] = parseUrlList('https://example.com/docs#install');
   assert.equal(entry.url, 'https://example.com/docs#install');
