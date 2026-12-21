@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - URL lists in CSV form now read quoted fields properly: a quoted URL or label that contains commas (such as `"https://example.com/?ids=1,2",search`) is kept whole, and `""` inside quotes is a literal quote. Before, every comma split the line, so Lighthouse audited a truncated URL.
 - `--save-runs` wrote the raw results of two URLs to the same file when their names shorten to the same text (`/a/b` and `/a?b`, `http` and `https`, `www.` and without, or long URLs that differ after 100 characters), so one page was missing when the report was rebuilt with `--from`. Such files now get `-2`, `-3` and so on. The same numbering for `--save-reports` could also repeat a name in rare cases.
+- URL lists: a label of several words (`https://example.com/pricing Pricing page`) was cut to its first word. The whole label is now used.
 
 ## 1.0.1 - 2026-12-16
 
