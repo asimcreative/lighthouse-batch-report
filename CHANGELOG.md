@@ -10,6 +10,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## 1.0.2 - 2026-12-21
 
+Published to npm as `@asimcreative/lighthouse-batch-report`.
+
 ### Fixed
 
 - URL lists in CSV form now read quoted fields properly: a quoted URL or label that contains commas (such as `"https://example.com/?ids=1,2",search`) is kept whole, and `""` inside quotes is a literal quote. Before, every comma split the line, so Lighthouse audited a truncated URL.
