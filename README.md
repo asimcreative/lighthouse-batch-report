@@ -3,10 +3,10 @@
 lighthouse-batch-report is a free, open-source Node.js command-line tool for web developers, SEO and agency teams that runs Google Lighthouse on a whole list of URLs, on mobile and desktop, takes the median of several runs, and writes one summary table plus CSV, JSON and HTML reports with colour-coded scores. Add a performance budget and the exit code tells your CI or cron job when a page gets too slow. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 ```bash
-git clone https://github.com/asimcreative/lighthouse-batch-report.git && cd lighthouse-batch-report && npm install
+npx @asimcreative/lighthouse-batch-report https://example.com --runs 1
 ```
 
-[![CI](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lighthouse-batch-report/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@asimcreative/lighthouse-batch-report.svg)](https://www.npmjs.com/package/@asimcreative/lighthouse-batch-report) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 22.19+](https://img.shields.io/badge/node-%3E%3D22.19-339933?logo=node.js&logoColor=white)
 ![Lighthouse 13](https://img.shields.io/badge/Lighthouse-13-F44B21?logo=lighthouse&logoColor=white)
 
@@ -80,6 +80,23 @@ PageSpeed Insights checks one URL at a time, and a single Lighthouse run is nois
 ## Install
 
 Needs Node.js 22.19 or newer (the Lighthouse 13 requirement) and Google Chrome or Chromium.
+
+Run it once without installing:
+
+```bash
+npx @asimcreative/lighthouse-batch-report https://example.com --runs 1
+```
+
+Install the `lighthouse-batch` command globally:
+
+```bash
+npm install -g @asimcreative/lighthouse-batch-report
+lighthouse-batch --file urls.txt --preset both
+```
+
+Or add it to a project with `npm install @asimcreative/lighthouse-batch-report` to use it as a library.
+
+From a clone:
 
 ```bash
 git clone https://github.com/asimcreative/lighthouse-batch-report.git
@@ -225,7 +242,7 @@ Tips for stable numbers: run on a quiet machine, keep `--runs` at 3 or more, use
 
 ```js
 import fs from 'node:fs';
-import { runAudits, buildReport, renderHtml, normalizeBudget, exitCodeFor } from 'lighthouse-batch-report';
+import { runAudits, buildReport, renderHtml, normalizeBudget, exitCodeFor } from '@asimcreative/lighthouse-batch-report';
 
 const pages = await runAudits(
   [{ url: 'https://example.com' }, { url: 'https://example.com/pricing' }],
