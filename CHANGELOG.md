@@ -2,15 +2,15 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.0.3 - 2026-12-31
+
+Published to npm as `@asimcreative/lighthouse-batch-report`.
 
 ### Fixed
 
 - A typo inside a budget section, such as `"score"` under `mobile` or `"formfactor"` in a page entry, was ignored, so the limit was silently dropped and pages passed the budget. Unknown keys in `mobile`, `desktop` and `pages[]`, a `formFactor` other than `mobile` or `desktop`, and `scores` or `metrics` that are not objects are now errors. A budget file with extra keys in those sections has to drop them.
 
 ## 1.0.2 - 2026-12-21
-
-Published to npm as `@asimcreative/lighthouse-batch-report`.
 
 ### Fixed
 
