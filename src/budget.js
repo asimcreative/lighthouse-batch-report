@@ -20,10 +20,18 @@ import { METRICS } from './extract.js';
 
 const SCORE_IDS = ['performance', 'accessibility', 'best-practices', 'seo', 'agentic-browsing'];
 
-function checkSection(section, where) {
+const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
+function checkSection(section, where, extraKeys = []) {
   if (section === undefined) return;
-  if (!section || typeof section !== 'object' || Array.isArray(section)) {
-    throw new Error(`${where} must be an object`);
+  if (!isObject(section)) throw new Error(`${where} must be an object`);
+  const allowed = ['scores', 'metrics', ...extraKeys];
+  for (const key of Object.keys(section)) {
+    // A misspelt key would silently drop the limit and let the page pass.
+    if (!allowed.includes(key)) throw new Error(`Unknown key "${key}" in ${where} (use ${allowed.join(', ')})`);
+  }
+  for (const key of ['scores', 'metrics']) {
+    if (section[key] != null && !isObject(section[key])) throw new Error(`${where}.${key} must be an object`);
   }
   for (const [key, value] of Object.entries(section.scores ?? {})) {
     if (!SCORE_IDS.includes(key)) throw new Error(`${where}.scores: unknown category "${key}" (use ${SCORE_IDS.join(', ')})`);
@@ -53,7 +61,10 @@ export function normalizeBudget(budget = {}) {
   if (!Array.isArray(pages)) throw new Error('budget.pages must be an array');
   pages.forEach((p, i) => {
     if (typeof p?.match !== 'string' || !p.match) throw new Error(`budget.pages[${i}].match must be a URL or path pattern`);
-    checkSection(p, `budget.pages[${i}]`);
+    checkSection(p, `budget.pages[${i}]`, ['match', 'formFactor']);
+    if (p.formFactor !== undefined && p.formFactor !== 'mobile' && p.formFactor !== 'desktop') {
+      throw new Error(`budget.pages[${i}].formFactor must be "mobile" or "desktop"`);
+    }
   });
   return {
     scores: { ...(budget.scores ?? {}) },

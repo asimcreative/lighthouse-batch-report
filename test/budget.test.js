@@ -19,6 +19,16 @@ const budget = normalizeBudget({
   pages: [{ match: '/blog/**', scores: { performance: 40 }, metrics: { tbt: null } }],
 });
 
+test('rejects typos inside sections instead of dropping the limit', () => {
+  assert.throws(() => normalizeBudget({ mobile: { score: { performance: 90 } } }), /Unknown key "score" in budget\.mobile/);
+  assert.throws(() => normalizeBudget({ desktop: { lcp: 2500 } }), /Unknown key "lcp" in budget\.desktop/);
+  assert.throws(() => normalizeBudget({ pages: [{ match: '/a', metric: { lcp: 2500 } }] }), /Unknown key "metric" in budget\.pages\[0\]/);
+  assert.throws(() => normalizeBudget({ pages: [{ match: '/a', formfactor: 'mobile' }] }), /Unknown key "formfactor"/);
+  assert.throws(() => normalizeBudget({ pages: [{ match: '/a', formFactor: 'phone' }] }), /formFactor must be "mobile" or "desktop"/);
+  assert.throws(() => normalizeBudget({ scores: 90 }), /budget\.scores must be an object/);
+  assert.throws(() => normalizeBudget({ mobile: { metrics: [2500] } }), /budget\.mobile\.metrics must be an object/);
+});
+
 test('validates the budget shape', () => {
   assert.throws(() => normalizeBudget({ score: {} }), /Unknown budget key "score"/);
   assert.throws(() => normalizeBudget({ scores: { speed: 90 } }), /unknown category "speed"/);
